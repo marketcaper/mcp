@@ -35,4 +35,4 @@ Out of scope:
 
 ## Safe Use
 
-Marketcaper MCP is intended for snapshots, comparisons, heatmaps, citations, and content workflows. It is not intended for trading automation, portfolio monitoring, backtesting, or bulk data extraction.
+Marketcaper MCP is intended for snapshots, comparisons, citations, and content workflows. It is not intended for trading automation, portfolio monitoring, backtesting, or bulk data extraction.

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.marketcaper/mcp",
   "title": "Marketcaper MCP",
-  "description": "Cited market comparisons and heatmap images for AI agents.",
-  "version": "1.4.0",
+  "description": "Cited market comparisons, asset snapshots and comparison images for AI agents.",
+  "version": "2.0.0",
   "websiteUrl": "https://marketcaper.com/mcp",
   "repository": {
     "url": "https://github.com/marketcaper/mcp",

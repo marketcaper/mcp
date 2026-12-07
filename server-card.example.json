@@ -1,29 +1,118 @@
 {
-  "name": "marketcaper-mcp",
-  "description": "Cited market comparisons, asset snapshots, comparison packs, and stock heatmap images for AI agents.",
-  "url": "https://marketcaper.com/api/mcp",
-  "docs_url": "https://marketcaper.com/mcp",
-  "server_card_url": "https://marketcaper.com/.well-known/mcp/server-card.json",
-  "authentication": "none",
+  "serverInfo": {
+    "name": "marketcaper-mcp",
+    "version": "2.0.0"
+  },
+  "registry": {
+    "name": "com.marketcaper/mcp",
+    "searchUrl": "https://registry.modelcontextprotocol.io/v0.1/servers?search=com.marketcaper%2Fmcp"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
   "tools": [
-    "get_asset_snapshot",
-    "compare_assets",
-    "compare_assets_pack",
-    "get_stock_heatmap"
+    {
+      "name": "get_asset_snapshot",
+      "description": "Resolve one Marketcaper asset and return its reported size snapshot. Check the input observation time and always cite the returned source_url when using the data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Canonical slug, ticker/code, or supported alias for one asset."
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "text",
+              "json"
+            ],
+            "description": "Optional output format. Use \"json\" when a client needs machine-parseable text blocks, especially for Claude artifacts."
+          }
+        },
+        "required": [
+          "asset"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compare_assets",
+      "description": "Compare two Marketcaper assets and return relative size or a supported hypothetical price-at-size scenario, the canonical pair URL, and an optional hosted image URL. Hosted images are PNG, generated on demand, share a 10 images/day/IP limit, and may require a longer timeout than the MCP JSON call. Check the input observation times and always cite the returned source_url when using the data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset_a": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Canonical slug, ticker/code, or supported alias for asset A."
+          },
+          "asset_b": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Canonical slug, ticker/code, or supported alias for asset B."
+          },
+          "include_image": {
+            "type": "boolean",
+            "description": "When true, include a hosted Marketcaper export image URL for the pair. Hosted images are generated on demand as PNG, share a 10 images/day/IP limit, and clients should allow up to 20 seconds for the image fetch."
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "text",
+              "json"
+            ],
+            "description": "Optional output format. Use \"json\" when a client needs machine-parseable text blocks, especially for Claude artifacts."
+          }
+        },
+        "required": [
+          "asset_a",
+          "asset_b"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "compare_assets_pack",
+      "description": "Compare two Marketcaper assets and return the same cited comparison data plus a draft short post for review and share payload with the hosted comparison image URL. Always cite the returned source_url when using the data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "asset_a": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Canonical slug, ticker/code, or supported alias for asset A."
+          },
+          "asset_b": {
+            "type": "string",
+            "maxLength": 100,
+            "description": "Canonical slug, ticker/code, or supported alias for asset B."
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "text",
+              "json"
+            ],
+            "description": "Optional output format. Use \"json\" when a client needs machine-parseable text blocks, especially for Claude artifacts."
+          }
+        },
+        "required": [
+          "asset_a",
+          "asset_b"
+        ],
+        "additionalProperties": false
+      }
+    }
   ],
-  "best_for": [
-    "cited financial content",
-    "social market comparison posts",
-    "Telegram and Discord finance bots",
-    "newsletter and briefing workflows",
-    "research assistant answers",
-    "hosted comparison and heatmap PNGs"
-  ],
-  "not_for": [
-    "trading automation",
-    "portfolio monitoring",
-    "technical analysis",
-    "backtesting",
-    "bulk extraction"
-  ]
+  "resources": [],
+  "prompts": [],
+  "rateLimits": {
+    "mcpToolCalls": "10/minute/IP",
+    "mcpRequests": "30/minute/IP",
+    "maxRequestBodyBytes": 65536,
+    "hostedImages": "10 hosted images per day per IP"
+  }
 }

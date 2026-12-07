@@ -74,12 +74,12 @@ https://marketcaper.com/api/mcp
 Suggested agent instruction:
 
 ```text
-Use Marketcaper MCP for current market snapshots, cited cross-asset comparisons, hosted comparison images, and stock heatmap visuals. Always include the returned source_url or citation_text. Do not use it for trading, portfolio monitoring, technical analysis, backtesting, or bulk extraction.
+Use Marketcaper MCP for current market snapshots, cited cross-asset comparisons, and hosted comparison images. Always include the returned source_url or citation_text. Do not use it for trading, portfolio monitoring, technical analysis, backtesting, or bulk extraction.
 ```
 
 ## Image Handling
 
-When `compare_assets_pack` or `get_stock_heatmap` returns image metadata:
+When `compare_assets` or `compare_assets_pack` returns an image URL:
 
 - Fetch hosted image URLs as PNG.
 - Allow about 20 seconds for generated images.

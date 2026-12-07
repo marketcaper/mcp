@@ -22,7 +22,7 @@ Typical use cases:
 
 Inputs commonly include:
 
-- `asset`: ticker, slug, symbol, or recognizable name.
+- `asset`: ticker, slug, symbol, or recognizable name (up to 100 characters).
 - `response_format`: use `json` for parser-friendly output.
 
 Good output handling:
@@ -42,8 +42,9 @@ Typical use cases:
 
 Inputs commonly include:
 
-- `assetA`: first asset ticker, slug, symbol, or name.
-- `assetB`: second asset ticker, slug, symbol, or name.
+- `asset_a`: first asset ticker, slug, symbol, or name (up to 100 characters).
+- `asset_b`: second asset ticker, slug, symbol, or name (up to 100 characters).
+- `include_image`: true to get a hosted PNG image URL for the pair.
 - `response_format`: use `json` for parser-friendly output.
 
 Good output handling:
@@ -65,10 +66,11 @@ Typical use cases:
 
 Inputs commonly include:
 
-- `assetA`
-- `assetB`
-- `include_image`: true when a hosted PNG image URL is useful.
+- `asset_a`
+- `asset_b`
 - `response_format`: `json` recommended.
+
+The pack always includes a hosted PNG image URL (1380 x 840).
 
 Good output handling:
 
@@ -77,36 +79,10 @@ Good output handling:
 - Cite `source_url` or `citation_text`.
 - Do not present output as investment advice.
 
-## get_stock_heatmap
-
-Use this when an agent needs a current stock heatmap summary or hosted heatmap image.
-
-Typical use cases:
-
-- Daily market recap visuals.
-- Sector snapshots.
-- Discord market summary messages.
-- Newsletter heatmap sections.
-
-Inputs commonly include:
-
-- `view`: classic or bubble.
-- `universe`: us or global, depending on support.
-- `metric`: marketCap or other supported heatmap metric.
-- `timeframe`: for example 1D.
-- `category`: optional sector/category filter.
-- `include_image`: true when a hosted PNG image URL is useful.
-- `response_format`: `json` recommended.
-
-Good output handling:
-
-- Mention that heatmap MCP images are dark theme only.
-- Allow about 20 seconds when fetching hosted PNG image URLs.
-- Cite Marketcaper when publishing the heatmap or summary.
-
 ## Limits and Safety
 
-- MCP tool calls: currently 60 requests per minute per IP.
-- Hosted MCP images: currently 10 images per day per IP.
-- Hosted images are generated on demand.
+- Tool calls (`tools/call`): 10 a minute per IP. Every call in a batch counts.
+- All requests to the endpoint: 30 a minute per IP, with a short burst allowance.
+- Request bodies: up to 64 KB. The endpoint accepts POST only.
+- Hosted comparison images: 10 a day per IP, generated on demand. Allow about 20 seconds to fetch one.
 - Do not use the MCP server for bulk/list-all extraction, trading automation, portfolio monitoring, technical analysis, or backtesting.

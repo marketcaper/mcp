@@ -19,6 +19,5 @@ Suggested use cases:
 - Cited market comparison answers.
 - Newsletter cards.
 - Telegram or Discord bot replies.
-- Stock heatmap recap summaries.
 
 Not intended for trading, portfolio monitoring, technical analysis, backtesting, or bulk extraction.

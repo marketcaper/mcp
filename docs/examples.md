@@ -6,30 +6,6 @@ These examples are prompts and workflows for MCP-compatible clients. They intent
 
 Marketcaper MCP can provide hosted PNGs alongside cited comparison data. The images below are checked-in examples for client builders and content teams.
 
-### US stock market-cap heatmaps
-
-Classic view:
-
-![Classic US market-cap heatmap](../examples/images/classic-us-market-cap-1d.png)
-
-Live MCP image endpoint:
-
-```text
-https://marketcaper.com/api/mcp/heatmap/images?view=classic&universe=us&metric=marketCap&timeframe=1D
-```
-
-Bubble view:
-
-![Bubble US market-cap heatmap](../examples/images/bubble-us-market-cap-1d.png)
-
-Live MCP image endpoint:
-
-```text
-https://marketcaper.com/api/mcp/heatmap/images?view=bubble&universe=us&metric=marketCap&timeframe=1D
-```
-
-Both images above were fetched on July 19, 2026. Their `2048 x 1024` PNG output is a point-in-time snapshot: always fetch a fresh image for current market commentary.
-
 ### Cross-asset comparison exports
 
 Bitcoin compared with the British Pound FX market-cap scale:
@@ -86,25 +62,25 @@ Reply shape:
 NVIDIA is [larger/smaller] than Apple on Marketcaper's current market cap scale. Source: [source_url]
 ```
 
-## Newsletter heatmap block
+## Newsletter comparison card
 
 Prompt:
 
 ```text
-Create a short daily market recap using the US stock bubble heatmap. Include a hosted image URL and cite Marketcaper.
+Create a short newsletter card comparing NVIDIA and Bitcoin by market cap. Include the hosted image URL and cite Marketcaper.
 ```
 
 Recommended tool:
 
 ```text
-get_stock_heatmap
+compare_assets_pack
 ```
 
 Output guidance:
 
 - Keep commentary high level.
-- Mention the view, universe, metric, and timeframe.
 - Include the returned image URL only if the client can fetch and display PNGs.
+- Cite the returned `source_url` or `citation_text`.
 
 ## Research assistant comparison
 
